@@ -7,11 +7,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ergul.practice.feature.repolist.RepoListViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.ergul.practice.feature.repolist.RepoListScreen
 import com.ergul.practice.ui.theme.PracticeTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,7 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             PracticeTheme {
                 Surface(modifier = Modifier.fillMaxSize()) { 
-                    RepoListScreen(viewModel = viewModel(factory = RepoListViewModel.Factory))
+                    RepoListScreen(viewModel = hiltViewModel())
                 }
             }
         }

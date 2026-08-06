@@ -4,8 +4,9 @@ import com.ergul.practice.data.model.Repo
 import com.ergul.practice.data.network.GithubApi
 import com.ergul.practice.data.network.RepoDto
 import kotlinx.coroutines.CancellationException
+import javax.inject.Inject
 
-class DefaultRepoRepository(
+class DefaultRepoRepository @Inject constructor(
     val githubApi: GithubApi
 ) : RepoRepository {
     override suspend fun getRepos(

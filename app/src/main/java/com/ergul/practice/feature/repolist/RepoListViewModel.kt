@@ -7,17 +7,20 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ergul.practice.core.di.ObjectProvider
 import com.ergul.practice.data.repository.RepoRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
+import javax.inject.Inject
 
-class RepoListViewModel(
+@HiltViewModel
+class RepoListViewModel @Inject constructor(
     private val repository: RepoRepository,
-    private val username: String = "JetBrains"
 ) : ViewModel() {
+    private val username: String = "JetBrains"
 
     private val _uiState = MutableStateFlow<RepoListUiState>(RepoListUiState.Loading)
     val uiState: StateFlow<RepoListUiState> = _uiState.asStateFlow()

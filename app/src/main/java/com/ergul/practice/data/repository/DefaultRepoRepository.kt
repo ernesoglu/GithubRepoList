@@ -2,6 +2,7 @@ package com.ergul.practice.data.repository
 
 import com.ergul.practice.data.model.Repo
 import com.ergul.practice.data.network.GithubApi
+import com.ergul.practice.data.network.RepoDto
 import kotlinx.coroutines.CancellationException
 
 class DefaultRepoRepository(
@@ -13,6 +14,7 @@ class DefaultRepoRepository(
         try {
             val repos = githubApi.getRepos(username)
                 .filterNot { it.fork }
+                .map { it.toRepo() }
             return Result.success(repos)
         } catch (e: CancellationException) {
             throw e
@@ -20,4 +22,13 @@ class DefaultRepoRepository(
             return Result.failure(e)
         }
     }
+
+    private fun RepoDto.toRepo() = Repo(
+        id = id,
+        name = name,
+        description = description,
+        stars = stargazersCount,
+        language = language,
+        fork = fork
+    )
 }

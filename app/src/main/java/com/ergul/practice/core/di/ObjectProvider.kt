@@ -1,4 +1,4 @@
-package com.ergul.practice.core
+package com.ergul.practice.core.di
 
 import com.ergul.practice.data.network.GithubApi
 import com.ergul.practice.data.repository.DefaultRepoRepository

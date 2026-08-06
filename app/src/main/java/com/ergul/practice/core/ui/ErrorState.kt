@@ -1,4 +1,4 @@
-package com.ergul.practice.feature.repolist.ui
+package com.ergul.practice.core.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

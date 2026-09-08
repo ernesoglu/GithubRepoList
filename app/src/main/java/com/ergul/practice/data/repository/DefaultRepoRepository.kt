@@ -24,6 +24,19 @@ class DefaultRepoRepository @Inject constructor(
         }
     }
 
+    override suspend fun search(query: String): Result<List<Repo>> {
+        try {
+            val repos = githubApi.searchRepos(query).items.map {
+                it.toRepo()
+            }
+            return Result.success(repos)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return Result.failure(e)
+        }
+    }
+
     private fun RepoDto.toRepo() = Repo(
         id = id,
         name = name,

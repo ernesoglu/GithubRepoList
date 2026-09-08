@@ -11,4 +11,10 @@ interface GithubApi {
         @Path("username") username: String,
         @Query("per_page") perPage: Int = 30,
     ): List<RepoDto>
+    
+    @GET("/search/repositories")
+    suspend fun searchRepos(
+        @Query("q") query: String,
+        @Query("per_page") perPage: Int = 30,
+    ): SearchResponseDto
 }
